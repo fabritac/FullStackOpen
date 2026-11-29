@@ -12,11 +12,19 @@ export const useAnecdotes = () => {
     })
 
     const newAnecdoteMutation = useMutation({
-        mutationFn: createAnecdote,
+        mutationFn: (newAnecdote) => {
+            if (newAnecdote.content.length < 5) {
+                throw new Error('too short anecdote, must be at least 5 characters long')
+            }
+
+            return createAnecdote(newAnecdote)
+        },
         onSuccess: (newAnecdote) => {
-            const anecdotes = queryClient.getQueryData(['anecdotes'])
-            queryClient.setQueryData(['anecdotes'], anecdotes.concat(newAnecdote))
+            queryClient.invalidateQueries({ queryKey: ['anecdotes'] })
             notify(`a new anecdote ${newAnecdote.content} created`)
+        },
+        onError: (error) => {
+            notify(error.message)
         },
     })
 
