@@ -1,5 +1,9 @@
-import { useCallback, useRef, useState } from 'react'
-import { NotificationContext } from './notificationContext'
+/* eslint-disable react-refresh/only-export-components */
+import { createContext, useCallback, useContext, useRef, useState } from 'react'
+
+const NotificationContext = createContext(null)
+
+export const useNotify = () => useContext(NotificationContext)
 
 export const NotificationContextProvider = ({ children }) => {
   const [notification, setNotification] = useState('')
