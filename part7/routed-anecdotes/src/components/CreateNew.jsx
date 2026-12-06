@@ -16,9 +16,9 @@ const CreateNew = ({ addAnecdote }) => {
     resetInfo()
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    addAnecdote({ content: content.value, author: author.value, info: info.value, votes: 0 })
+    await addAnecdote({ content: content.value, author: author.value, info: info.value, votes: 0 })
     navigate("/")
   }
 
@@ -28,17 +28,17 @@ const CreateNew = ({ addAnecdote }) => {
       <form onSubmit={handleSubmit}>
         <div>
           content
-          <input {...content} />
+          <input {...contentInput} />
         </div>
         <div>
           author
-          <input {...author} />
+          <input {...authorInput} />
         </div>
         <div>
           url for more info
-          <input {...info} />
+          <input {...infoInput} />
         </div>
-        <button type="submit" onClick={handleSubmit}>create</button>
+        <button type="submit">create</button>
         <button type="button" onClick={handleReset}>reset</button>
       </form>
     </div>
