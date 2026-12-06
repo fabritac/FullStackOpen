@@ -7,9 +7,22 @@ export const useField = (type) => {
     setValue(event.target.value)
   }
 
+  const onReset = () => {
+    setValue('')
+  }
+
   return {
     type,
     value,
     onChange,
+    onReset
   }
+}
+
+export const useReset = (resetFunctions) => {
+  const resetAll = () => {
+    resetFunctions.forEach(resetFunction => resetFunction())
+  }
+
+  return resetAll
 }
